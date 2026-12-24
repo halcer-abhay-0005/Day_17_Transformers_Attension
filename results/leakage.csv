@@ -1,0 +1,5 @@
+probe,mask_at_eval,test_bpc,test_acc
+same-position target,none (bidirectional),0.024171522676052097,0.9976561192030805
+same-position target,causal,0.013849646020522738,0.9998325799430772
+next-token target,none (bidirectional),4.182173427710009,0.23489033986271554
+next-token target,causal,3.335035351460984,0.34270885652101124

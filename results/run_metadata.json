@@ -1,0 +1,32 @@
+{
+  "corpus_chars": 29975,
+  "vocab": 64,
+  "splits": {
+    "train": 23980,
+    "val": 2997,
+    "test": 2998
+  },
+  "epochs": 40,
+  "batch": 32,
+  "lr": 0.002,
+  "warmup": 60,
+  "seeds": [
+    0
+  ],
+  "configs": [
+    {
+      "name": "d64",
+      "d_model": 64,
+      "n_layers": 2,
+      "n_heads": 4,
+      "block": 64
+    },
+    {
+      "name": "d32",
+      "d_model": 32,
+      "n_layers": 2,
+      "n_heads": 4,
+      "block": 64
+    }
+  ]
+}

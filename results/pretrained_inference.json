@@ -1,0 +1,224 @@
+{
+  "model_id": "HuggingFaceTB/SmolLM-135M",
+  "transformers_version": "5.27.1",
+  "torch_version": "2.16.0",
+  "dtype": "float32",
+  "parameters": 134515008,
+  "approximate_weight_mb_float32": 538.1,
+  "config": {
+    "architectures": [
+      "LlamaForCausalLM"
+    ],
+    "model_type": "llama",
+    "n_layer": 30,
+    "n_head": 9,
+    "n_embd": 576,
+    "n_positions": 2048,
+    "vocab_size": 49152,
+    "activation_function": "silu",
+    "layer_norm_epsilon": 1e-05,
+    "num_key_value_heads": 3,
+    "rope_theta": 10000.0,
+    "tie_word_embeddings": true
+  },
+  "tokenizer": {
+    "class": "GPT2Tokenizer",
+    "vocab_size": 49152,
+    "model_max_length": 1000000000000000019884624838656,
+    "special_tokens": {
+      "bos": "<|endoftext|>",
+      "eos": "<|endoftext|>",
+      "pad": null,
+      "unk": "<|endoftext|>"
+    },
+    "prompt": "The Time Traveller was a man of science.",
+    "token_count": 10,
+    "char_count": 40,
+    "pieces": [
+      "The",
+      " Time",
+      " Trav",
+      "eller",
+      " was",
+      " a",
+      " man",
+      " of",
+      " science",
+      "."
+    ],
+    "pieces_raw": [
+      "The",
+      "\u0120Time",
+      "\u0120Trav",
+      "eller",
+      "\u0120was",
+      "\u0120a",
+      "\u0120man",
+      "\u0120of",
+      "\u0120science",
+      "."
+    ],
+    "ids": [
+      504,
+      5885,
+      42032,
+      9803,
+      436,
+      253,
+      555,
+      282,
+      2092,
+      30
+    ]
+  },
+  "next_token_top8": [
+    {
+      "token": " He",
+      "raw_token": "\u0120He",
+      "id": 909,
+      "probability": 0.41213709115982056
+    },
+    {
+      "token": " His",
+      "raw_token": "\u0120His",
+      "id": 2736,
+      "probability": 0.0749829113483429
+    },
+    {
+      "token": "\n",
+      "raw_token": "\u010a",
+      "id": 198,
+      "probability": 0.0600770078599453
+    },
+    {
+      "token": " In",
+      "raw_token": "\u0120In",
+      "id": 533,
+      "probability": 0.035853032022714615
+    },
+    {
+      "token": " It",
+      "raw_token": "\u0120It",
+      "id": 657,
+      "probability": 0.03499225154519081
+    },
+    {
+      "token": " The",
+      "raw_token": "\u0120The",
+      "id": 378,
+      "probability": 0.034232478588819504
+    },
+    {
+      "token": " As",
+      "raw_token": "\u0120As",
+      "id": 1032,
+      "probability": 0.015442226082086563
+    },
+    {
+      "token": " A",
+      "raw_token": "\u0120A",
+      "id": 330,
+      "probability": 0.01142821367830038
+    }
+  ],
+  "attention": {
+    "layers": 30,
+    "heads": 9,
+    "layer0_heads": [
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.4649512069616706,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.3475539222359657,
+        "self_weight": 0.2965420700609684
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.4094885341184222,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.3988723039627075,
+        "self_weight": 0.2962649419903755
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.4758837650523413,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.34290117025375366,
+        "self_weight": 0.2783513732254505
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 0.8541928315580234,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.7020437806844712,
+        "self_weight": 0.46813447773456573
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.097266906328953,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.557281282544136,
+        "self_weight": 0.2912869970779866
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 0.9330752756326461,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.6155484646558762,
+        "self_weight": 0.37567498441785574
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.4277297301940899,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.35860651880502703,
+        "self_weight": 0.25461375508457423
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.2588426508038753,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.48320598602294923,
+        "self_weight": 0.24732447748538106
+      },
+      {
+        "shape": [
+          10,
+          10
+        ],
+        "entropy_nats": 1.3428855881287003,
+        "entropy_max": 2.302585092994046,
+        "max_weight": 0.39667580276727676,
+        "self_weight": 0.29231394939124583
+      }
+    ]
+  },
+  "generation": {
+    "greedy": "The Time Traveller was a man of science. He was a scientist, a mathematician, a physicist, a chemist, a chemist, a physicist, a chemist, a physicist, a chemist, a physicist, a chemist, a physicist, a chemist",
+    "sampled_t0.7_topp0.9": "The Time Traveller was a man of science. He was an early advocate of the use of telescopes to search for the secrets of the universe, and to help to solve the problems of space exploration. He was a pioneer in the development of the atomic"
+  }
+}

@@ -1,0 +1,6 @@
+# Optional: only needed for scripts/inspect_pretrained.py (Task C).
+# This is the one part of Day 17 that is not hand-written. Everything in
+# src/attn_lab runs without these packages.
+torch==2.16.0
+transformers==5.27.1
+safetensors>=0.8.0

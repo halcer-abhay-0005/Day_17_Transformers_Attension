@@ -1,0 +1,680 @@
+API smoke test against http://127.0.0.1:8017
+
+### health
+GET /health
+-> 200 OK
+{
+  "status": "ok"
+}
+
+### model info
+GET /model/info
+-> 200 OK
+{
+  "checkpoint": "lm_transformer_d64_L2_seed0",
+  "arch": "transformer",
+  "d_model": 64,
+  "n_heads": 2,
+  "n_layers": 2,
+  "params": 110400,
+  "block": 32,
+  "vocab_size": 64,
+  "val_bpc": 2.742802334323814,
+  "test_bpc": 2.9048905768356326
+}
+
+### generate
+POST /generate
+body: {"prompt": "The Time Traveller ", "n_tokens": 60, "temperature": 0.7, "seed": 5}
+-> 200 OK
+{
+  "prompt": "The Time Traveller ",
+  "text": "The Time Traveller with a cave move fromen to will\nhe grearly dimen was wer and",
+  "n_tokens": 60,
+  "temperature": 0.7,
+  "top_k": null,
+  "seed": 5
+}
+
+### generate: temperature out of bounds
+POST /generate
+body: {"prompt": "The ", "temperature": 3.0}
+-> 422 Unprocessable Content
+{
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "temperature"
+      ],
+      "msg": "Input should be less than or equal to 2",
+      "input": 3.0,
+      "ctx": {
+        "le": 2.0
+      }
+    }
+  ]
+}
+
+### attention matrix
+POST /attention
+body: {"text": "The Time Traveller ", "layer": 0, "head": 1}
+-> 200 OK
+{
+  "text": "The Time Traveller ",
+  "tokens": [
+    "T",
+    "h",
+    "e",
+    " ",
+    "T",
+    "i",
+    "m",
+    "e",
+    " ",
+    "T",
+    "r",
+    "a",
+    "v",
+    "e",
+    "l",
+    "l",
+    "e",
+    "r",
+    " "
+  ],
+  "layer": 0,
+  "head": 1,
+  "shape": [
+    19,
+    19
+  ],
+  "entropy": 1.0345112532917657,
+  "weights": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.02804850936186399,
+      0.9719514906381359,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.05086366732599591,
+      0.038473281497456685,
+      0.9106630511765473,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.006749763198312952,
+      0.004240792467808045,
+      0.012666924272707838,
+      0.9763425200611712,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.4280606777557978,
+      0.05043697645350742,
+      0.009346316684348667,
+      0.039116351739367984,
+      0.47303967736697816,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.003963753157283251,
+      0.001490205568491448,
+      0.036249578255380006,
+      0.028858158360014798,
+      0.006039379480837266,
+      0.9233989251779934,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.012162835720561989,
+      0.3384388891290875,
+      0.007134018969038329,
+      0.005730875316073723,
+      0.014614760578735378,
+      0.0030587646879607555,
+      0.6188598555985423,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.017905611249130267,
+      0.004638548103140434,
+      0.5424968002932096,
+      0.0039941167846015545,
+      0.017648448794615055,
+      0.006850229725325305,
+      0.011693971345169358,
+      0.3947722737048084,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0024319711134630443,
+      0.0016978322252032463,
+      0.0017678413188460939,
+      0.3660828995404028,
+      0.00316350298405722,
+      0.06888713922193249,
+      0.0015582579965599563,
+      0.002740142499008833,
+      0.5516704131005262,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.2681565137065961,
+      0.034217737896461126,
+      0.0036957379791166165,
+      0.010164843975656814,
+      0.3070711072499074,
+      0.0036570661480254526,
+      0.026313865825655737,
+      0.008023045800173429,
+      0.01960932500429131,
+      0.3190907564141162,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.017191607183898606,
+      0.1766870150812394,
+      0.004578300236578906,
+      0.004785069136366185,
+      0.024110016151450274,
+      0.006105463896979384,
+      0.19557802898930635,
+      0.009034960170191722,
+      0.007699116413116945,
+      0.025191091048597382,
+      0.5290393316922749,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.006580124192676375,
+      0.001153880485569487,
+      0.010405829835522377,
+      0.0035231056454580003,
+      0.007858323391019908,
+      0.05168307868550387,
+      0.0026438584845786977,
+      0.007451550722659081,
+      0.0052923899057482696,
+      0.011167064619351132,
+      0.0019152001549098544,
+      0.8903255938770029,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.019479125842746046,
+      0.07152642868718417,
+      0.0009502060412107977,
+      0.024367729970468818,
+      0.028579586636673985,
+      0.005077238975571653,
+      0.06210151587738436,
+      0.0008969427001830205,
+      0.06325673649885916,
+      0.05924277242780779,
+      0.054744579715884666,
+      0.012507349987535294,
+      0.5972697866384902,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.00962828159254265,
+      0.002979703820101396,
+      0.3390870984948597,
+      0.0021533607201317936,
+      0.009506380626871268,
+      0.005323116899437811,
+      0.008779530218945694,
+      0.30865716582311087,
+      0.0014926781324355173,
+      0.00898447175487252,
+      0.008840607103678415,
+      0.0062638750338978935,
+      0.000507696231673715,
+      0.2877960335474407,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.05259010749244488,
+      0.0496844070615396,
+      0.0008820752109712696,
+      0.0006902487254776688,
+      0.045040553725959546,
+      0.0016885861537685812,
+      0.05151738030064447,
+      0.0007243892672928716,
+      0.0022722178645260007,
+      0.07909710687228759,
+      0.023552815555906867,
+      0.005492617495853293,
+      0.39829615138142493,
+      0.0020746386031622556,
+      0.28639670428874014,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.038189897031011874,
+      0.044436289177316644,
+      0.0004644526820574446,
+      0.0006823211014753274,
+      0.027131991585741148,
+      0.000891782963593168,
+      0.03133113665514008,
+      0.0005584972267566228,
+      0.0016189352734086511,
+      0.05115951261358688,
+      0.02943619825710245,
+      0.0024823123885933376,
+      0.22213870169837308,
+      0.0010153112944762163,
+      0.33342598867697987,
+      0.21503667137438723,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.01347441287572597,
+      0.0042283961358648035,
+      0.1906340339885709,
+      0.0015333204655477476,
+      0.011441622792298104,
+      0.0026249018839796198,
+      0.0041141790746587826,
+      0.27072242196992685,
+      0.0010505177279626046,
+      0.011816442356066117,
+      0.006120468840001935,
+      0.0032594265645651175,
+      0.00039627098725905445,
+      0.21125941915235327,
+      0.0028823551150586207,
+      0.0025594032767882386,
+      0.2618824067933723,
+      0.0,
+      0.0
+    ],
+    [
+      0.015062758350689539,
+      0.10294480522749917,
+      0.0030143239865131183,
+      0.007263405983911165,
+      0.014720131184100378,
+      0.005032611620376419,
+      0.049051346266168486,
+      0.005309520155711457,
+      0.009301479757271778,
+      0.015177564102263607,
+      0.09260436128070512,
+      0.0028279783262682703,
+      0.1723930986179842,
+      0.01174844119879227,
+      0.030243105608478742,
+      0.03640459652917462,
+      0.012350869967048027,
+      0.4145496018370437,
+      0.0
+    ],
+    [
+      0.002451498459592008,
+      0.0013226728343721963,
+      0.0013131407233153898,
+      0.2646681940808286,
+      0.002697362007237852,
+      0.015664391650215388,
+      0.0006329240438493704,
+      0.001587516584070779,
+      0.2905230033860962,
+      0.0035056022126814025,
+      0.0017107828548069482,
+      0.0060549347427521615,
+      0.0015251416758282953,
+      0.0009753705497634597,
+      0.002817586135338633,
+      0.0028334969473878075,
+      0.0019483812100457353,
+      0.002545407108313714,
+      0.39522259279350397
+    ]
+  ]
+}
+
+### attention: head does not exist
+POST /attention
+body: {"text": "The Time ", "layer": 0, "head": 9}
+-> 422 Unprocessable Content
+{
+  "detail": [
+    {
+      "type": "less_than_equal",
+      "loc": [
+        "body",
+        "head"
+      ],
+      "msg": "Input should be less than or equal to 7",
+      "input": 9,
+      "ctx": {
+        "le": 7
+      }
+    }
+  ]
+}
+
+### ticket: valid body
+POST /tickets
+body: {"title": "Attention scores saturate at layer 1", "description": "Softmax logits reach 30 before scaling. Check d_head and the mask value.", "priority": "High", "owner": "ml-platform", "tags": ["attention", "numerics"]}
+-> 201 Created
+{
+  "id": 6,
+  "title": "Attention scores saturate at layer 1",
+  "description": "Softmax logits reach 30 before scaling. Check d_head and the mask value.",
+  "priority": "High",
+  "owner": "ml-platform",
+  "tags": [
+    "attention",
+    "numerics"
+  ],
+  "status": "open",
+  "created_at": "2026-12-24T06:53:27.040115Z"
+}
+
+### ticket: blank description
+POST /tickets
+body: {"title": "Attention scores saturate at layer 1", "description": "   ", "priority": "High", "owner": "ml-platform", "tags": ["attention", "numerics"]}
+-> 422 Unprocessable Content
+{
+  "detail": [
+    {
+      "type": "value_error",
+      "loc": [
+        "body",
+        "description"
+      ],
+      "msg": "Value error, description must contain at least one non-space character",
+      "input": "   ",
+      "ctx": {
+        "error": {}
+      }
+    }
+  ]
+}
+
+### ticket: bad priority
+POST /tickets
+body: {"title": "Attention scores saturate at layer 1", "description": "Softmax logits reach 30 before scaling. Check d_head and the mask value.", "priority": "high", "owner": "ml-platform", "tags": ["attention", "numerics"]}
+-> 422 Unprocessable Content
+{
+  "detail": [
+    {
+      "type": "enum",
+      "loc": [
+        "body",
+        "priority"
+      ],
+      "msg": "Input should be 'Low', 'Medium', 'High' or 'Critical'",
+      "input": "high",
+      "ctx": {
+        "expected": "'Low', 'Medium', 'High' or 'Critical'"
+      }
+    }
+  ]
+}
+
+### ticket: unknown field
+POST /tickets
+body: {"title": "Attention scores saturate at layer 1", "description": "Softmax logits reach 30 before scaling. Check d_head and the mask value.", "priority": "High", "owner": "ml-platform", "tags": ["attention", "numerics"], "internal_notes": "trying to set this"}
+-> 422 Unprocessable Content
+{
+  "detail": [
+    {
+      "type": "extra_forbidden",
+      "loc": [
+        "body",
+        "internal_notes"
+      ],
+      "msg": "Extra inputs are not permitted",
+      "input": "trying to set this"
+    }
+  ]
+}
+
+### tickets filtered
+GET /tickets  params={"priority": "High", "limit": 3}
+-> 200 OK
+[
+  {
+    "id": 2,
+    "title": "Attention entropy collapses in layer 0",
+    "description": "Head 2 puts 0.98 of its mass on the previous token. Looks like a copy head, but it is untrained.",
+    "priority": "High",
+    "owner": "research",
+    "tags": [
+      "attention"
+    ],
+    "status": "open",
+    "created_at": "2026-12-24T06:53:24.017258Z"
+  },
+  {
+    "id": 4,
+    "title": "Add response_model to every endpoint",
+    "description": "Ticket objects currently expose internal_notes. Split the schemas.",
+    "priority": "High",
+    "owner": "docs",
+    "tags": [
+      "fastapi",
+      "pydantic"
+    ],
+    "status": "open",
+    "created_at": "2026-12-24T06:53:24.017258Z"
+  },
+  {
+    "id": 6,
+    "title": "Attention scores saturate at layer 1",
+    "description": "Softmax logits reach 30 before scaling. Check d_head and the mask value.",
+    "priority": "High",
+    "owner": "ml-platform",
+    "tags": [
+      "attention",
+      "numerics"
+    ],
+    "status": "open",
+    "created_at": "2026-12-24T06:53:27.040115Z"
+  }
+]
+
+### ticket by id
+GET /tickets/1
+-> 200 OK
+{
+  "id": 1,
+  "title": "Causal mask leaks one position",
+  "description": "The upper-triangular mask starts at k=0 instead of k=1, so token t sees itself and t+1.",
+  "priority": "Critical",
+  "owner": "ml-platform",
+  "tags": [
+    "attention",
+    "masking"
+  ],
+  "status": "investigating",
+  "created_at": "2026-12-24T06:53:24.017258Z"
+}
+
+### ticket: unknown id
+GET /tickets/9999
+-> 404 Not Found
+{
+  "detail": "ticket 9999 not found"
+}
+
+### ticket: partial update
+PATCH /tickets/2
+body: {"status": "done"}
+-> 200 OK
+{
+  "id": 2,
+  "title": "Attention entropy collapses in layer 0",
+  "description": "Head 2 puts 0.98 of its mass on the previous token. Looks like a copy head, but it is untrained.",
+  "priority": "High",
+  "owner": "research",
+  "tags": [
+    "attention"
+  ],
+  "status": "done",
+  "created_at": "2026-12-24T06:53:24.017258Z"
+}
+

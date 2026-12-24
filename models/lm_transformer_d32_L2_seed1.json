@@ -1,0 +1,47 @@
+{
+  "config": {
+    "arch": "transformer",
+    "vocab": 64,
+    "d_model": 32,
+    "n_heads": 2,
+    "n_layers": 2,
+    "block": 32,
+    "d_ff": 128,
+    "use_positional": true,
+    "dropout": 0.1
+  },
+  "train": {
+    "epochs": 120,
+    "batch_size": 32,
+    "lr": 0.002,
+    "clip_norm": 1.0,
+    "seed": 1,
+    "warmup": 60,
+    "eval_every": 1,
+    "patience": 20,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "dropout": 0.1,
+    "weight_decay": 0.01
+  },
+  "params": 30656,
+  "val": {
+    "loss": 2.0499688232857416,
+    "ppl": 7.767658932448705,
+    "bpc": 2.9574798553313233,
+    "acc": 0.41192230408573344,
+    "tokens": 5972
+  },
+  "test": {
+    "loss": 2.1678106265338046,
+    "ppl": 8.739129861529566,
+    "bpc": 3.1274896404867167,
+    "acc": 0.3710028461409677,
+    "tokens": 5973
+  },
+  "best_epoch": 120,
+  "stopped_early": false,
+  "seconds": 56.437120292000145,
+  "stem": "lm_transformer_d32_L2_seed1"
+}

@@ -1,0 +1,335 @@
+{
+  "corpus_chars": 29975,
+  "vocab": 64,
+  "splits": {
+    "train": 23980,
+    "val": 2997,
+    "test": 2998
+  },
+  "runs": [
+    {
+      "stem": "lm_transformer_d32_L2_seed2",
+      "config": "d32",
+      "d_model": "32",
+      "n_layers": "2",
+      "n_heads": "2",
+      "block": "32",
+      "params": "30656",
+      "val": {
+        "loss": 1.9949171139058792,
+        "ppl": 7.351593657753135,
+        "bpc": 2.8780570272165353,
+        "acc": 0.4261553918285332,
+        "tokens": 5972
+      },
+      "test": {
+        "loss": 2.0954803591858435,
+        "ppl": 8.129345038024045,
+        "bpc": 3.0231391224776405,
+        "acc": 0.38958647245940065,
+        "tokens": 5973
+      }
+    },
+    {
+      "stem": "lm_transformer_d64_L2_seed0",
+      "config": "d64",
+      "d_model": "64",
+      "n_layers": "2",
+      "n_heads": "2",
+      "block": "32",
+      "params": "110400",
+      "val": {
+        "loss": 1.9011657048697883,
+        "ppl": 6.69369276637864,
+        "bpc": 2.742802334323814,
+        "acc": 0.4569658405894173,
+        "tokens": 5972
+      },
+      "test": {
+        "loss": 2.0135167131687717,
+        "ppl": 7.489609898300118,
+        "bpc": 2.9048905768356326,
+        "acc": 0.4229030637870417,
+        "tokens": 5973
+      }
+    }
+  ],
+  "baselines": [
+    {
+      "loss": 3.083037432589467,
+      "ppl": 21.82459254990584,
+      "bpc": 4.447882814871866,
+      "tokens": 2997,
+      "model": "1-gram",
+      "order": 1
+    },
+    {
+      "loss": 2.772690801044548,
+      "ppl": 16.001633344239764,
+      "bpc": 4.000147268585417,
+      "tokens": 2997,
+      "model": "2-gram",
+      "order": 2
+    },
+    {
+      "loss": 2.4720466639343788,
+      "ppl": 11.846668205264248,
+      "bpc": 3.566409462904234,
+      "tokens": 2997,
+      "model": "3-gram",
+      "order": 3
+    },
+    {
+      "loss": 2.360472697299056,
+      "ppl": 10.595958950001826,
+      "bpc": 3.405442254547143,
+      "tokens": 2997,
+      "model": "4-gram",
+      "order": 4
+    }
+  ],
+  "positional_ablation": {
+    "with_positions": {
+      "loss": 2.0135167131687717,
+      "ppl": 7.489609898300118,
+      "bpc": 2.9048905768356326,
+      "acc": 0.4229030637870417,
+      "tokens": 5973
+    },
+    "without_positions": {
+      "loss": 2.6452406972998586,
+      "ppl": 14.086835338324894,
+      "bpc": 3.8162756359521697,
+      "acc": 0.28712539762263517,
+      "tokens": 5973
+    }
+  },
+  "permutation_check": {
+    "tokens": 16,
+    "max_abs_diff_without_positions": 1.3322676295501878e-15,
+    "max_abs_diff_with_positions": 2.7395213647915444,
+    "hidden_scale": 2.7261503959230713,
+    "permutation": [
+      1,
+      12,
+      7,
+      10,
+      14,
+      4,
+      5,
+      8,
+      0,
+      9,
+      2,
+      13,
+      11,
+      6,
+      3,
+      15
+    ]
+  },
+  "attention_heads": [
+    {
+      "layer": 0,
+      "head": 0,
+      "entropy": 1.004550528703694,
+      "entropy_max": 2.9444389791664403,
+      "max_weight": 0.6717155034077236,
+      "expected_distance": 1.246961920445239,
+      "self_weight": 0.3056244817403602,
+      "first_token_weight": 0.10019113682805074,
+      "rows": 1
+    },
+    {
+      "layer": 0,
+      "head": 1,
+      "entropy": 1.0345112530430867,
+      "entropy_max": 2.9444389791664403,
+      "max_weight": 0.6029185293257225,
+      "expected_distance": 2.692028531117405,
+      "self_weight": 0.579858299267425,
+      "first_token_weight": 0.10489426924264912,
+      "rows": 1
+    },
+    {
+      "layer": 1,
+      "head": 0,
+      "entropy": 1.2641810113087424,
+      "entropy_max": 2.9444389791664403,
+      "max_weight": 0.5869567677715589,
+      "expected_distance": 3.037724068544637,
+      "self_weight": 0.1056398089945329,
+      "first_token_weight": 0.15619549527552168,
+      "rows": 1
+    },
+    {
+      "layer": 1,
+      "head": 1,
+      "entropy": 1.2197616351907505,
+      "entropy_max": 2.9444389791664403,
+      "max_weight": 0.6024050513949675,
+      "expected_distance": 3.996461453331132,
+      "self_weight": 0.08205088269730754,
+      "first_token_weight": 0.22284010966044843,
+      "rows": 1
+    }
+  ],
+  "samples": [
+    {
+      "prompt": "The Time Traveller ",
+      "temperature": 0.3,
+      "top_k": null,
+      "text": "The Time Traveller and the Time Traveller got the Time Traveller a greal the Time Traveller and the Time Trav",
+      "chars": 109,
+      "distinct_1": 0.13761467889908258,
+      "distinct_2": 0.2962962962962963,
+      "distinct_3": 0.3364485981308411,
+      "longest_repeat": 35,
+      "longest_repeat_text": "he Time Traveller and the Time Trav",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "The Time Traveller ",
+      "temperature": 0.3,
+      "top_k": 8,
+      "text": "The Time Traveller and the Time Traveller is and the Time Traveller wer and the Time Traveller and the Time T",
+      "chars": 109,
+      "distinct_1": 0.13761467889908258,
+      "distinct_2": 0.25,
+      "distinct_3": 0.2803738317757009,
+      "longest_repeat": 32,
+      "longest_repeat_text": "he Time Traveller and the Time T",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "The Time Traveller ",
+      "temperature": 0.7,
+      "top_k": null,
+      "text": "The Time Traveller and do futt?\"\n\n\"Then, is of the Medical Man,\" said the Time Medical Man a for a cut inin i",
+      "chars": 109,
+      "distinct_1": 0.2037037037037037,
+      "distinct_2": 0.616822429906542,
+      "distinct_3": 0.7735849056603774,
+      "longest_repeat": 13,
+      "longest_repeat_text": "e Medical Man",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "The Time Traveller ",
+      "temperature": 0.7,
+      "top_k": 8,
+      "text": "The Time Traveller and hind the Time Traveller. \"There Time Traveller that is a que bect the Time Traveller o",
+      "chars": 109,
+      "distinct_1": 0.1926605504587156,
+      "distinct_2": 0.4166666666666667,
+      "distinct_3": 0.514018691588785,
+      "longest_repeat": 19,
+      "longest_repeat_text": " the Time Traveller",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "The Time Traveller ",
+      "temperature": 1.0,
+      "top_k": null,
+      "text": "The Time Traveller Ras as asimed and thre Time Traveller wan ditted you Time Traveller, (re Filby chrould Geh",
+      "chars": 109,
+      "distinct_1": 0.22935779816513763,
+      "distinct_2": 0.5555555555555556,
+      "distinct_3": 0.6728971962616822,
+      "longest_repeat": 17,
+      "longest_repeat_text": "e Time Traveller ",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "The Time Traveller ",
+      "temperature": 1.0,
+      "top_k": 8,
+      "text": "The Time Traveller and draveller askititer in traveller, that it illy that in a que back thad thing would a g",
+      "chars": 109,
+      "distinct_1": 0.22018348623853212,
+      "distinct_2": 0.5648148148148148,
+      "distinct_3": 0.7383177570093458,
+      "longest_repeat": 10,
+      "longest_repeat_text": "raveller a",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "I saw the ",
+      "temperature": 0.3,
+      "top_k": null,
+      "text": "I saw the dimens one the Traveller of the Time Traveller a the Psychologist, and the Time Traveller ",
+      "chars": 100,
+      "distinct_1": 0.23,
+      "distinct_2": 0.5151515151515151,
+      "distinct_3": 0.6020408163265306,
+      "longest_repeat": 20,
+      "longest_repeat_text": " the Time Traveller ",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "I saw the ",
+      "temperature": 0.3,
+      "top_k": 8,
+      "text": "I saw the dimens one the Traveller of the Time Traveller a some with a mand his was and of the Time ",
+      "chars": 100,
+      "distinct_1": 0.18,
+      "distinct_2": 0.5050505050505051,
+      "distinct_3": 0.6632653061224489,
+      "longest_repeat": 13,
+      "longest_repeat_text": " of the Time ",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "I saw the ",
+      "temperature": 0.7,
+      "top_k": null,
+      "text": "I saw the a madicking the court. But the Time Traveller, But that is back the say a gonot how bead i",
+      "chars": 100,
+      "distinct_1": 0.26,
+      "distinct_2": 0.6868686868686869,
+      "distinct_3": 0.826530612244898,
+      "longest_repeat": 7,
+      "longest_repeat_text": " But th",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "I saw the ",
+      "temperature": 0.7,
+      "top_k": 8,
+      "text": "I saw the cere was hand and thing is to the Time Traveller wer as gean the Psychologist.\n\n\"Yolou be ",
+      "chars": 100,
+      "distinct_1": 0.26262626262626265,
+      "distinct_2": 0.6938775510204082,
+      "distinct_3": 0.865979381443299,
+      "longest_repeat": 5,
+      "longest_repeat_text": " the ",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "I saw the ",
+      "temperature": 1.0,
+      "top_k": null,
+      "text": "I saw the Time of whick and thre, and the His\nof Wan his a wen as fid Fourtably\nthe\nTime Triveller f",
+      "chars": 100,
+      "distinct_1": 0.27,
+      "distinct_2": 0.6464646464646465,
+      "distinct_3": 0.7959183673469388,
+      "longest_repeat": 7,
+      "longest_repeat_text": " and th",
+      "copy_rate_8word": 0.0
+    },
+    {
+      "prompt": "I saw the ",
+      "temperature": 1.0,
+      "top_k": 8,
+      "text": "I saw the cere was, and and threard his\nme what that it if wen as in a que back thad thing would a g",
+      "chars": 100,
+      "distinct_1": 0.23,
+      "distinct_2": 0.6161616161616161,
+      "distinct_3": 0.8367346938775511,
+      "longest_repeat": 5,
+      "longest_repeat_text": " and ",
+      "copy_rate_8word": 0.0
+    }
+  ]
+}
