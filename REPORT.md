@@ -1,4 +1,10 @@
 # Daily report — Day 17
+- **Developer:** Abhay Gour
+- **Assignment:** Day 17 - Transformers Attension
+- **Date:** 2026-12-24
+- **Repository URL:** https://github.com/halcer-abhay-0005/Day_17_Transformers_Attension.git
+- **Latest commit hash:** ``
+- **Pull Request:** N/A — no pull request created
 
 ## Topics learned
 
